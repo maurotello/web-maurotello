@@ -1,4 +1,15 @@
 User-agent: *
 Allow: /
 
+# Search indexing and user-requested page retrieval.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+
 Sitemap: https://maurotello.com.ar/sitemap.xml
