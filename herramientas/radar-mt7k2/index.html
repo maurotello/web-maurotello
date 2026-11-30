@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Mini revisión RADAR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one narrow working column; three steps as tabs (revisar, armar, enviar); preview beside the form on wide screens.
+   Single dark look on purpose: it is Mauro's brand (black + neon green). */
+:root{
+  --bg:#0b0d0e; --panel:#121618; --line:#232b2e; --fg:#eef2f0; --muted:#97a39e; --accent:#00ff88; --accent-ink:#04210f; --bad:#ff6b5e;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.5;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--mono);color:var(--accent);font-size:13px;letter-spacing:.02em}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:6px 0 8px;letter-spacing:-.02em;text-wrap:balance}
+.lead{color:var(--muted);max-width:66ch;margin:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 20px;border-bottom:1px solid var(--line)}
+.tab{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:600 15px var(--sans);padding:10px 4px 12px;margin-right:14px;cursor:pointer}
+.tab[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--accent)}
+.tab span{font-family:var(--mono);color:var(--accent);margin-right:6px}
+.tab:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h2{font-size:20px;margin:0 0 6px}
+h3{font-size:13px;font-family:var(--mono);color:var(--accent);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin:26px 0 10px}
+p{margin:0 0 10px}
+a{color:var(--accent)}
+.note{color:var(--muted);font-size:14px}
+.checks{display:grid;gap:10px}
+.check{display:grid;grid-template-columns:auto 1fr;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.check input{width:20px;height:20px;accent-color:var(--accent);margin-top:2px}
+.check b{display:block;margin-bottom:2px}
+.check .how{color:var(--muted);font-size:14px}
+.check .bad{color:var(--bad);font-size:14px;margin-top:4px}
+.check button{margin-top:8px}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:10px 16px;font:700 14px var(--sans);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn.small{padding:6px 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:28px;align-items:start}
+@media (max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input[type=text],textarea,select{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--fg);font:15px var(--sans);padding:10px 12px}
+textarea{resize:vertical;min-height:64px}
+.finding{border:1px solid var(--line);border-radius:10px;padding:4px 16px 16px;margin-top:14px}
+.finding legend{font-family:var(--mono);color:var(--accent);padding:0 6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.preview{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px)}
+canvas{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block;background:var(--bg)}
+.status{font-size:14px;color:var(--muted);min-height:1.5em;margin-top:8px}
+.msg{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;white-space:pre-wrap;margin-bottom:8px}
+ol.steps{padding-left:20px;margin:0}
+ol.steps li{margin-bottom:10px}
+@media (prefers-reduced-motion:no-preference){.tab{transition:color .15s,border-color .15s}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">~/maurotello · herramienta interna</div>
+  <h1>Mini revisión RADAR</h1>
+  <p class="lead">Para cuando alguien comenta RADAR. En unos 15 minutos revisás su web, elegís las 3 cosas que más clientes le hacen perder y descargás la imagen lista para mandarle por privado. Mostrás el problema y lo que le cuesta, nunca cómo se arregla: eso es lo que cobrás.</p>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true"><span>1</span>Revisar la web</button>
+    <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false"><span>2</span>Armar el resultado</button>
+    <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false"><span>3</span>Enviarlo</button>
+  </div>
+
+  <section id="p1" role="tabpanel" aria-labelledby="t1">
+    <h2>Hacé de cliente</h2>
+    <p class="note">Abrí la web desde el celular, no desde la compu: así la ve el 80% de la gente. Andá tildando lo que revisaste. Cuando algo falla, tocá "Usar como hallazgo" y pasa al paso 2 con el texto ya escrito (lo podés cambiar).</p>
+    <div id="checks"></div>
+  </section>
+
+  <section id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+    <div class="grid2">
+      <form id="form" autocomplete="off">
+        <h2>Los datos</h2>
+        <label for="negocio">Nombre del negocio</label>
+        <input type="text" id="negocio" placeholder="Ej.: Ferretería El Tornillo">
+        <label for="web">Web, Instagram o ficha revisada</label>
+        <input type="text" id="web" placeholder="Ej.: ferreteriaeltornillo.com.ar">
+        <div id="findings"></div>
+        <label for="bien">Algo que esté bien (siempre poné uno, suaviza el mensaje)</label>
+        <input type="text" id="bien" placeholder="Ej.: Las fotos de los productos son muy buenas.">
+        <div class="row">
+          <button type="button" class="btn" id="dl">Descargar imagen</button>
+          <button type="button" class="btn ghost" id="copy">Copiar texto para WhatsApp</button>
+          <button type="button" class="btn ghost small" id="clear">Empezar otra</button>
+        </div>
+        <div class="status" id="status" role="status"></div>
+      </form>
+      <div class="preview">
+        <h3>Así la va a ver</h3>
+        <canvas id="cv" width="1080" height="1350" aria-label="Vista previa de la imagen de la revisión"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+    <h2>Cómo mandarlo</h2>
+    <ol class="steps">
+      <li>Descargá la imagen en el paso 2 y mandala por el mismo chat privado donde te pasó el link (Instagram, Facebook o WhatsApp).</li>
+      <li>Abajo de la imagen pegá el mensaje. Si usaste "Copiar texto para WhatsApp", ya tenés los 3 puntos escritos para quien no abre imágenes.</li>
+      <li>Si no contesta en 2 días, mandá el recordatorio. Uno solo: después no insistas.</li>
+      <li>Si acepta la llamada, de lo que se trata es de escuchar qué quiere lograr con su web y darle un precio cerrado. No le des la solución gratis en la llamada.</li>
+    </ol>
+    <h3>Mensaje con la imagen</h3>
+    <div class="msg" id="m1">Hola [nombre], acá tenés la revisión que te prometí. Estas 3 cosas son las que más clientes te están haciendo perder hoy.
+
+Si querés que lo veamos en detalle o que te lo deje resuelto, hacemos una llamada de 15 minutos y te digo cómo lo encararía y cuánto saldría. ¿Te queda bien esta semana?</div>
+    <button class="btn ghost small" data-copy="m1">Copiar</button>
+    <h3>Recordatorio (a los 2 días)</h3>
+    <div class="msg" id="m2">Hola [nombre], ¿pudiste ver la revisión? Si te quedó alguna duda de los 3 puntos te la respondo por acá, sin compromiso.</div>
+    <button class="btn ghost small" data-copy="m2">Copiar</button>
+    <h3>Si pregunta cómo arreglarlo</h3>
+    <div class="msg" id="m3">Depende de cómo esté hecha tu web, por eso prefiero verlo con vos en una llamada corta. Ahí te digo qué haría, en qué orden y cuánto sale. ¿Qué día te queda cómodo?</div>
+    <button class="btn ghost small" data-copy="m3">Copiar</button>
+    <div class="status" id="status3" role="status"></div>
+  </section>
+</div>
+
+<script>
+const CHECKS = [
+  {g:'Primeros 5 segundos', t:'¿Se entiende qué vende y dónde?', how:'Abrí la web y contá hasta 5 sin tocar nada. ¿Ya sabés qué vende, en qué ciudad y si hace envíos?', bad:'Falla si ves un "Bienvenidos" o frases como "calidad y compromiso" en lugar de lo que vende.', f:['No se entiende qué vendés ni dónde estás','El cliente tarda en entender si le servís, y en internet nadie espera: se va al siguiente.']},
+  {g:'Primeros 5 segundos', t:'¿Tarda en cargar?', how:'Desde el celu con datos (no wifi), contá cuánto tarda en verse algo útil. También podés pegar la dirección en pagespeed.web.dev y mirar el número de "Rendimiento" en móvil.', bad:'Falla si tarda más de 3 segundos o si el número en móvil es menor a 50.', f:['La web tarda en cargar desde el celular','Mientras carga, tu cliente ya está mirando a otro. Y casi nunca vuelve.']},
+  {g:'Primeros 5 segundos', t:'¿Se lee bien en el celular?', how:'Mirá si hay que hacer zoom, si el texto se corta o si los botones son muy chiquitos para el dedo.', bad:'Falla si tuviste que agrandar con los dedos o moverte de costado.', f:['En el celular hay que hacer zoom para leer','La mayoría te mira desde el celu. Si tiene que hacer zoom, no lo hace: cierra.']},
+  {g:'Contacto', t:'¿Se puede escribir en un toque?', how:'Buscá un botón de WhatsApp o el teléfono a la vista, sin bajar hasta el final.', bad:'Falla si el teléfono está en una imagen, solo en el pie de página o si hay solo un formulario.', f:['Para escribirte, el cliente tiene que buscarte','El cliente no busca: si no encuentra cómo escribirte en un toque, se va.']},
+  {g:'Contacto', t:'¿Dice horarios y precios de referencia?', how:'Buscá horarios, formas de pago y algún precio o rango ("desde $...").', bad:'Falla si no hay horarios ni ninguna referencia de precio.', f:['No dice cuánto sale ni cuándo abrís','Cada pregunta que el cliente tiene que hacer es una venta que se enfría.']},
+  {g:'Contacto', t:'¿Está actualizada?', how:'Mirá el año del pie de página, la última novedad o promo y si los datos coinciden con los de Instagram.', bad:'Falla si ves años viejos (2021, 2022) o promos vencidas.', f:['La web parece abandonada','Una novedad de hace años le dice al cliente "cerrado", aunque estés abierto.']},
+  {g:'Google', t:'¿Cómo aparece en Google?', how:'Buscá el nombre del negocio en Google desde el celu y mirá el título azul del resultado.', bad:'Falla si el título dice "Inicio", "Home", "Bienvenidos" o el nombre del programa con que se hizo.', f:['En Google aparecés como "Inicio"','Nadie hace clic en un resultado que no dice qué vendés. Se lo lleva el de al lado.']},
+  {g:'Google', t:'¿Aparece si buscás "rubro + ciudad"?', how:'Buscá por ejemplo "ferretería en Viedma" (sin el nombre) y fijate si aparece en la primera página o en el mapa.', bad:'Falla si no aparece en la primera página ni en el mapa.', f:['Si te buscan por rubro, no aparecés','Los clientes nuevos buscan "lo que necesitan + la ciudad". Si no salís ahí, solo te encuentran los que ya te conocen.']},
+  {g:'Google', t:'¿La ficha de Google Maps está completa?', how:'Abrí su ficha en Google Maps: horario, teléfono, fotos recientes, reseñas y si responde las reseñas.', bad:'Falla si falta horario, no hay fotos propias o tiene reseñas sin responder.', f:['Tu ficha de Google Maps está incompleta','Los que te buscan cerca eligen la ficha que mejor se ve, no necesariamente al mejor negocio.']},
+  {g:'Confianza', t:'¿Muestra que es real?', how:'Buscá fotos propias (local, equipo, trabajos), reseñas o clientes, años en el rubro.', bad:'Falla si son todas fotos de banco de imágenes o no hay ninguna prueba de clientes.', f:['No hay pruebas de que seas real','Sin fotos propias ni opiniones, el cliente no sabe si confiar, y elige al que sí las muestra.']},
+  {g:'Confianza', t:'¿El navegador dice "No seguro"?', how:'Mirá al lado de la dirección: ¿hay candado o dice "No seguro"?', bad:'Falla si aparece "No seguro" o un aviso de peligro.', f:['El navegador avisa que tu web "no es segura"','Ese cartel espanta: el cliente piensa que le pueden robar datos y cierra.']},
+  {g:'Confianza', t:'¿Lo nombra la IA?', how:'Preguntale a ChatGPT o Gemini: "¿Qué [rubro] me recomendás en [ciudad]?" y fijate si lo menciona.', bad:'Falla si no lo nombra (anotá a quién nombra, sin decirlo en la revisión).', f:['Cuando le preguntan a la IA por tu rubro, no existís','Cada vez más gente le pide recomendaciones a la IA. Si no te nombra, esos clientes van a otro.']},
+];
+const $ = (id) => document.getElementById(id);
+const store = { get(k,d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }, set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+
+/* Tabs */
+const tabs = [...document.querySelectorAll('.tab')];
+function show(i){ tabs.forEach((t,j)=>{ t.setAttribute('aria-selected', String(i===j)); $('p'+(j+1)).hidden = i!==j; }); if(i===1) draw(); }
+tabs.forEach((t,i)=>t.addEventListener('click',()=>show(i)));
+
+/* Step 1: checklist */
+const ticked = store.get('radar-ticks', {});
+let lastGroup = '';
+const checksEl = $('checks');
+CHECKS.forEach((c,i)=>{
+  if(c.g !== lastGroup){ const h = document.createElement('h3'); h.textContent = c.g; checksEl.appendChild(h); lastGroup = c.g; }
+  const box = document.createElement('div'); box.className = 'check';
+  const cb = document.createElement('input'); cb.type = 'checkbox'; cb.id = 'ck'+i; cb.checked = !!ticked[i];
+  cb.addEventListener('change',()=>{ ticked[i] = cb.checked; store.set('radar-ticks', ticked); });
+  const body = document.createElement('div');
+  const lab = document.createElement('label'); lab.htmlFor = cb.id; lab.style.margin = '0';
+  const b = document.createElement('b'); b.textContent = c.t; lab.appendChild(b);
+  const how = document.createElement('div'); how.className = 'how'; how.textContent = c.how;
+  const bad = document.createElement('div'); bad.className = 'bad'; bad.textContent = c.bad;
+  const use = document.createElement('button'); use.type = 'button'; use.className = 'btn ghost small'; use.textContent = 'Usar como hallazgo';
+  use.addEventListener('click',()=>addFinding(c.f));
+  body.append(lab, how, bad, use); box.append(cb, body); checksEl.appendChild(box);
+});
+
+/* Step 2: form */
+const EX = {negocio:'Ferretería El Tornillo (ejemplo)', web:'ferreteriaeltornillo.com.ar', bien:'Tienen muy buenas fotos de los productos.',
+  f:[CHECKS[3].f, CHECKS[6].f, CHECKS[1].f]};
+let data = store.get('radar-draft', null) || {negocio:EX.negocio, web:EX.web, bien:EX.bien, f:EX.f.map(x=>[...x])};
+const fEl = $('findings');
+for(let i=0;i<3;i++){
+  const fs = document.createElement('fieldset'); fs.className = 'finding';
+  fs.innerHTML = `<legend>Hallazgo 0${i+1}</legend><label for="ft${i}">Qué pasa (corto)</label><input type="text" id="ft${i}"><label for="fc${i}">Qué le cuesta al negocio</label><textarea id="fc${i}" rows="2"></textarea>`;
+  fEl.appendChild(fs);
+}
+function fill(){ $('negocio').value = data.negocio; $('web').value = data.web; $('bien').value = data.bien; for(let i=0;i<3;i++){ $('ft'+i).value = data.f[i][0]; $('fc'+i).value = data.f[i][1]; } }
+function read(){ data = {negocio:$('negocio').value.trim(), web:$('web').value.trim(), bien:$('bien').value.trim(), f:[0,1,2].map(i=>[$('ft'+i).value.trim(), $('fc'+i).value.trim()])}; store.set('radar-draft', data); }
+fill();
+$('form').addEventListener('input',()=>{ read(); draw(); });
+$('form').addEventListener('submit',(e)=>e.preventDefault());
+function addFinding(f){
+  read();
+  if(data.negocio === EX.negocio){ data = {negocio:'', web:'', bien:'', f:[['',''],['',''],['','']]}; }
+  const slot = data.f.findIndex(x=>!x[0]);
+  if(slot < 0){ status('Ya tenés 3 hallazgos. Borrá uno en el paso 2 para sumar este.'); show(1); return; }
+  data.f[slot] = [...f]; store.set('radar-draft', data); fill(); show(1);
+  status('Agregado como hallazgo 0'+(slot+1)+'.');
+}
+$('clear').addEventListener('click',()=>{ data = {negocio:'', web:'', bien:'', f:[['',''],['',''],['','']]}; store.set('radar-draft', data); for(const k in ticked) delete ticked[k]; store.set('radar-ticks', ticked); document.querySelectorAll('#checks input').forEach(c=>c.checked=false); fill(); draw(); status('Listo para una revisión nueva.'); });
+function status(t, el='status'){ $(el).textContent = t; }
+
+/* Canvas image, 1080x1350 (Instagram portrait) */
+const cv = $('cv'), ctx = cv.getContext('2d');
+function wrap(text, x, y, max, lh, font, color, maxLines=4){
+  ctx.font = font; ctx.fillStyle = color;
+  const words = (text||'').split(/\s+/); let line = '', lines = 0;
+  for(let i=0;i<words.length;i++){
+    const test = line ? line+' '+words[i] : words[i];
+    if(ctx.measureText(test).width > max && line){ ctx.fillText(line, x, y); y += lh; line = words[i]; if(++lines >= maxLines-1){ line = words.slice(i).join(' '); break; } }
+    else line = test;
+  }
+  if(line){ while(ctx.measureText(line).width > max && line.length > 3) line = line.slice(0,-2); ctx.fillText(line, x, y); y += lh; }
+  return y;
+}
+function draw(){
+  const W=1080, H=1350, P=86;
+  ctx.fillStyle = '#0b0d0e'; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle = 'rgba(255,255,255,.035)'; ctx.lineWidth = 1;
+  for(let x=0;x<W;x+=60){ ctx.beginPath(); ctx.moveTo(x+.5,0); ctx.lineTo(x+.5,H); ctx.stroke(); }
+  for(let y=0;y<H;y+=60){ ctx.beginPath(); ctx.moveTo(0,y+.5); ctx.lineTo(W,y+.5); ctx.stroke(); }
+  const g = ctx.createRadialGradient(W*.85,H*.08,0,W*.85,H*.08,520); g.addColorStop(0,'rgba(0,255,136,.16)'); g.addColorStop(1,'rgba(0,255,136,0)'); ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+  ctx.textBaseline = 'alphabetic';
+  ctx.font = '500 30px "JetBrains Mono", monospace'; ctx.fillStyle = '#00ff88'; ctx.fillText('~/maurotello · mini revisión RADAR', P, 120);
+  let y = wrap('3 cosas que le están costando clientes a '+(data.negocio||'tu negocio'), P, 210, W-2*P, 74, '800 64px Inter, sans-serif', '#f3f5f4', 3);
+  if(data.web){ ctx.font = '400 28px "JetBrains Mono", monospace'; ctx.fillStyle = '#8a9590'; let w = data.web; while(ctx.measureText(w).width > W-2*P && w.length>4) w = w.slice(0,-2); ctx.fillText(w, P, y+4); y += 40; }
+  y += 30;
+  for(let i=0;i<3;i++){
+    const [t,c] = data.f[i]; if(!t && !c) continue;
+    ctx.strokeStyle = '#232b2e'; ctx.beginPath(); ctx.moveTo(P,y); ctx.lineTo(W-P,y); ctx.stroke();
+    y += 66;
+    ctx.font = '600 52px "JetBrains Mono", monospace'; ctx.fillStyle = '#00ff88'; ctx.fillText('0'+(i+1), P, y+4);
+    const x2 = P+120, mw = W-P-x2;
+    let yy = wrap(t, x2, y-8, mw, 48, '800 40px Inter, sans-serif', '#f3f5f4', 2);
+    yy = wrap(c, x2, yy+6, mw, 40, '400 31px Inter, sans-serif', '#c9d1cd', 3);
+    y = Math.max(yy, y+40) + 22;
+  }
+  if(data.bien){
+    ctx.strokeStyle = '#232b2e'; ctx.beginPath(); ctx.moveTo(P,y); ctx.lineTo(W-P,y); ctx.stroke();
+    y += 60; ctx.font = '700 30px Inter, sans-serif'; ctx.fillStyle = '#00ff88'; ctx.fillText('Lo que está bien', P, y); y += 46;
+    wrap(data.bien, P, y, W-2*P, 40, '400 31px Inter, sans-serif', '#c9d1cd', 2);
+  }
+  const d = new Date().toLocaleDateString('es-AR',{day:'numeric',month:'long',year:'numeric'});
+  ctx.font = '400 26px "JetBrains Mono", monospace'; ctx.fillStyle = '#8a9590'; ctx.fillText('Revisión hecha el '+d, P, H-110);
+  ctx.fillStyle = '#00ff88'; ctx.fillText('maurotello.com.ar · @mauro.tello.dev', P, H-70);
+}
+Promise.all([document.fonts.load('800 40px Inter'), document.fonts.load('400 30px Inter'), document.fonts.load('600 30px "JetBrains Mono"')]).catch(()=>{}).then(draw);
+draw();
+
+/* Download + copy */
+let downloads = null;
+if(window.claude && claude.use) claude.use('downloads').then(d=>{ downloads = d; });
+$('dl').addEventListener('click',()=>{
+  read(); draw();
+  if(!downloads){ const a=document.createElement('a'); a.href=cv.toDataURL('image/png'); a.download='radar-'+((data.negocio||'revision').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'revision')+'.png'; document.body.appendChild(a); a.click(); a.remove(); status('Imagen descargada.'); return; }
+  cv.toBlob(async (blob)=>{
+    const slug = (data.negocio||'revision').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40) || 'revision';
+    try{ await downloads.save({filename:'radar-'+slug+'.png', data:blob}); status('Imagen descargada.'); }
+    catch(e){ status(e && e.code === 'declined' ? 'No se descargó.' : 'No se pudo descargar. Probá de nuevo en unos segundos.'); }
+  }, 'image/png');
+});
+async function copyText(text, el){
+  try{ await navigator.clipboard.writeText(text); status('Copiado.', el); }
+  catch(e){ status('No se pudo copiar automáticamente: seleccioná el texto y copialo a mano.', el); }
+}
+$('copy').addEventListener('click',()=>{
+  read();
+  const lines = data.f.filter(f=>f[0]).map((f,i)=>`${i+1}. ${f[0]}. ${f[1]}`);
+  const txt = `Revisión de ${data.web || data.negocio}:\n\n${lines.join('\n\n')}` + (data.bien ? `\n\nLo que está bien: ${data.bien}` : '');
+  copyText(txt, 'status');
+});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyText($(b.dataset.copy).textContent, 'status3')));
+</script>
+
+</body>
+</html>
