@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /herramientas/
+Disallow: /social/
 
 # Search indexing and user-requested page retrieval.
 User-agent: Googlebot
@@ -11,5 +13,7 @@ User-agent: Claude-User
 User-agent: PerplexityBot
 User-agent: Perplexity-User
 Allow: /
+Disallow: /herramientas/
+Disallow: /social/
 
 Sitemap: https://maurotello.com.ar/sitemap.xml
