@@ -1,63 +1,192 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es-AR">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07090a">
-  <title>MT Apps | Herramientas digitales por Mauro Tello</title>
-  <meta name="description" content="Conocé MT Apps y Radar Digital 360, una herramienta en desarrollo para auditar sitios web.">
+  <meta name="theme-color" content="#0b0d0e">
+  <title>MT Apps: RADAR y herramientas de Mauro Tello</title>
+  <meta name="description" content="RADAR revisa gratis la página principal de tu sitio: qué ve Google, cómo se comparte en redes y si está lista para celular.">
   <link rel="canonical" href="https://maurotello.com.ar/apps/">
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="es_AR" />
-  <meta property="og:site_name" content="Mauro Tello" />
-  <meta property="og:url" content="https://maurotello.com.ar/apps/" />
-  <meta property="og:title" content="MT Apps | Herramientas digitales por Mauro Tello" />
-  <meta property="og:description" content="Conocé MT Apps y Radar Digital 360, una herramienta para revisar sitios web." />
-  <meta property="og:image" content="https://maurotello.com.ar/img/og-maurotello.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Mauro Tello: Te digo qué le falla a tu web antes de que te cueste clientes." />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:site" content="@maurogtello" />
-  <meta name="twitter:title" content="MT Apps | Herramientas digitales por Mauro Tello" />
-  <meta name="twitter:description" content="Conocé MT Apps y Radar Digital 360, una herramienta para revisar sitios web." />
-  <meta name="twitter:image" content="https://maurotello.com.ar/img/og-maurotello.jpg" />
   <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="Mauro Tello">
+  <meta property="og:url" content="https://maurotello.com.ar/apps/">
+  <meta property="og:title" content="MT Apps: RADAR y herramientas de Mauro Tello">
+  <meta property="og:description" content="RADAR revisa gratis la página principal de tu sitio: qué ve Google, cómo se comparte en redes y si está lista para celular.">
+  <meta property="og:image" content="https://maurotello.com.ar/img/og-maurotello.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mauro Tello: Te digo qué le falla a tu web antes de que te cueste clientes.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@maurotellodev">
+  <meta name="twitter:title" content="MT Apps: RADAR y herramientas de Mauro Tello">
+  <meta name="twitter:description" content="RADAR revisa gratis la página principal de tu sitio: qué ve Google, cómo se comparte en redes y si está lista para celular.">
+  <meta name="twitter:image" content="https://maurotello.com.ar/img/og-maurotello.jpg">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://maurotello.com.ar/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "MT Apps",
+          "item": "https://maurotello.com.ar/apps/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
-  <style>
-    :root { color-scheme: dark; background: #07090a; color: #f4faf7; font: 1rem/1.6 Inter, system-ui, sans-serif; }
-    * { box-sizing: border-box; }
-    body { margin: 0; }
-    header, main, footer { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
-    header, footer { padding-block: 1.5rem; }
-    main { padding-block: clamp(3rem, 9vw, 8rem); }
-    a, h1 span, .status { color: #00ff88; }
-    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-    h1, h2 { font-family: "Space Grotesk", Inter, system-ui, sans-serif; line-height: 1; letter-spacing: -.04em; margin: 0; }
-    h1 { font-size: clamp(3.5rem, 10vw, 7rem); }
-    h2 { font-size: clamp(2rem, 5vw, 3rem); }
-    p { color: #c0ccc6; max-width: 56ch; }
-    article { margin-top: 3rem; max-width: 44rem; padding: clamp(1.5rem, 4vw, 3rem); border: 1px solid #293b34; border-radius: 1.25rem; background: #101815; }
-    .status { margin-top: 0; font-size: .875rem; font-weight: 600; }
-    footer { border-top: 1px solid #293b34; }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/portfolio.css">
 </head>
-<body>
-  <header>
-    <nav aria-label="Principal"><a href="/">Mauro Tello</a></nav>
+<body class="bg-ink-900 text-snow font-sans antialiased">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header sticky top-0 z-50 border-b border-white/10 bg-ink-900/95 backdrop-blur">
+    <div class="wrap flex items-center justify-between gap-4 h-16 md:h-[72px]">
+      <a href="/" class="flex items-center gap-3 rounded-lg focus-ring" aria-label="Mauro Tello, inicio">
+        <span class="grid place-items-center w-9 h-9 rounded-lg bg-acid text-ink-900 font-display font-bold text-sm" aria-hidden="true">MT</span>
+        <span class="font-display font-semibold text-lg tracking-tight whitespace-nowrap">Mauro Tello</span>
+      </a>
+      <nav aria-label="Principal" class="flex items-center gap-2">
+        <button type="button" class="menu-toggle lg:hidden" aria-expanded="false" aria-controls="menu">
+          <span class="sr-only">Abrir menú</span>
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <ul id="menu" class="menu">
+            <li><a class="nav-link" href="/#que-falla">Qué reviso</a></li>
+            <li><a class="nav-link" href="/#radar">RADAR</a></li>
+            <li><a class="nav-link" href="/#proyectos">Proyectos</a></li>
+            <li><a class="nav-link" href="/#sobre-mi">Sobre mí</a></li>
+            <li><a class="nav-link" href="/#contacto">Contacto</a></li>
+        </ul>
+        <a href="https://radar.maurotello.com.ar/" class="btn btn-primary btn-sm whitespace-nowrap" data-evento="radar"><span class="sm:hidden">RADAR</span><span class="hidden sm:inline">Analizar mi sitio</span></a>
+      </nav>
+    </div>
   </header>
-  <main>
-    <h1>MT <span>Apps</span></h1>
-    <p>Herramientas digitales para negocios, creadas por Mauro Tello.</p>
-    <article aria-labelledby="radar-title">
-      <p class="status">En desarrollo</p>
-      <h2 id="radar-title">Radar Digital 360</h2>
-      <p>Radar Digital 360 está pensado para detectar problemas técnicos de tu web y ayudarte a priorizar mejoras. El diagnóstico gratuito se enfocará en una página y mostrará la evidencia detrás de cada hallazgo.</p>
-      <p>El prototipo funciona en un entorno local. La auditoría de dominios públicos todavía no está disponible.</p>
-    </article>
+
+  <main id="contenido">
+    <section data-hero class="bg-ink-900 py-12 md:py-20" aria-labelledby="page-title">
+      <div class="wrap">
+      <nav aria-label="Migas de pan" class="text-sm text-mist">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><a class="link-dark" href="/">Inicio</a></li>
+          <li aria-hidden="true">›</li>
+          <li aria-current="page">MT Apps</li>
+        </ol>
+      </nav>
+        <h1 id="page-title" class="h1 mt-8">MT Apps</h1>
+        <p class="lead mt-6 max-w-2xl text-mist">Herramientas digitales para negocios, creadas por Mauro Tello.</p>
+      </div>
+    </section>
+    <section class="bg-paper text-ink-800 section" aria-labelledby="radar-title">
+      <div class="wrap">
+        <article class="card-light max-w-3xl">
+          <p class="badge">Disponible · Gratis</p>
+          <h2 id="radar-title" class="h2 mt-5">RADAR</h2>
+          <p class="lead mt-5 text-slate2">Un chequeo técnico de la página principal de tu sitio: si Google puede leerla, cómo aparece en los resultados, cómo se ve al compartirla y si está preparada para celular.</p>
+          <p class="mt-5 text-slate2">Hoy revisa una sola página. No analiza Google Maps, la velocidad ni lo que dicen los asistentes de IA: eso lo cubre la <a class="link-light" href="/revision-profesional/">revisión profesional</a>.</p>
+          <a href="https://radar.maurotello.com.ar/" class="btn btn-primary mt-8" data-evento="radar">Analizar mi sitio con RADAR <svg class="btn-arrow w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+    </section>
   </main>
-  <footer><a href="/">Volver al sitio de Mauro Tello</a></footer>
+  <footer class="bg-ink-950 border-t border-white/10">
+    <div class="wrap py-14 grid gap-10 md:grid-cols-3">
+      <div>
+        <a href="/" class="flex items-center gap-3 rounded-lg focus-ring w-fit" aria-label="Mauro Tello, inicio">
+          <span class="grid place-items-center w-9 h-9 rounded-lg bg-acid text-ink-900 font-display font-bold text-sm" aria-hidden="true">MT</span>
+          <span class="font-display font-semibold text-lg">Mauro Tello</span>
+        </a>
+        <p class="mt-4 text-mist max-w-xs">Visibilidad digital y mejoras web. Viedma y Carmen de Patagones, con atención a distancia en todo el país.</p>
+      </div>
+      <nav aria-label="Pie de página">
+        <h2 class="footer-title">Páginas</h2>
+        <ul class="mt-4 space-y-2">
+          <li><a class="footer-link" href="/">Inicio</a></li>
+          <li><a class="footer-link" href="/revision-profesional/">Revisión profesional</a></li>
+          <li><a class="footer-link" href="/desarrollo-y-mejoras-web/">Desarrollo y mejoras web</a></li>
+          <li><a class="footer-link" href="/apps/">MT Apps</a></li>
+          <li><a class="footer-link" href="https://radar.maurotello.com.ar/">RADAR</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-title">Contacto</h2>
+        <ul class="mt-4 space-y-2">
+          <li><a class="footer-link" href="https://wa.me/5492920538998?text=Hola%20Mauro%2C%20vi%20tu%20web%20y%20quer%C3%ADa%20hacerte%20una%20consulta." target="_blank" rel="noopener" data-evento="whatsapp">WhatsApp +54 2920 538998<span class="sr-only"> (se abre en una pestaña nueva)</span></a></li>
+          <li><a class="footer-link" href="tel:+542920538998" data-evento="llamar">Llamar</a></li>
+        </ul>
+        <ul class="flex flex-wrap gap-3 mt-5" aria-label="Redes sociales">
+          <li><a href="https://www.instagram.com/mauro.tello.dev/" target="_blank" rel="noopener noreferrer me" class="social-link" aria-label="Mauro Tello en Instagram (se abre en una pestaña nueva)" title="Instagram"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a></li>
+          <li><a href="https://www.facebook.com/mauro.tello.consultor.web" target="_blank" rel="noopener noreferrer me" class="social-link" aria-label="Mauro Tello en Facebook (se abre en una pestaña nueva)" title="Facebook"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg></a></li>
+          <li><a href="https://www.tiktok.com/@mauro.tello.dev" target="_blank" rel="noopener noreferrer me" class="social-link" aria-label="Mauro Tello en TikTok (se abre en una pestaña nueva)" title="TikTok"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16.6 3c.3 2.3 1.7 3.9 3.9 4.1v3c-1.4.1-2.7-.4-3.9-1.2v5.6a5.6 5.6 0 1 1-5.6-5.6l.5.1v3.1a2.6 2.6 0 1 0 2 2.5V3z"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/in/maurotello" target="_blank" rel="noopener noreferrer me" class="social-link" aria-label="Mauro Tello en LinkedIn (se abre en una pestaña nueva)" title="LinkedIn"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4.5 9h3.3v11H4.5zM6.2 3.6a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8zM10 9h3.2v1.5c.5-.9 1.6-1.8 3.3-1.8 3.5 0 4.1 2.3 4.1 5.2V20h-3.3v-5.4c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20H10z"/></svg></a></li>
+          <li><a href="https://x.com/maurotellodev" target="_blank" rel="noopener noreferrer me" class="social-link" aria-label="Mauro Tello en X (se abre en una pestaña nueva)" title="X"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <p class="wrap py-6 text-sm text-mist/80">© <span data-year>2026</span> Mauro Tello · Carmen de Patagones y Viedma, Patagonia Argentina.</p>
+    </div>
+    <a id="waFloat" href="https://wa.me/5492920538998?text=Hola%20Mauro%2C%20vi%20tu%20web%20y%20quer%C3%ADa%20hacerte%20una%20consulta." target="_blank" rel="noopener" class="wa-float" data-evento="whatsapp" aria-label="Escribirme por WhatsApp (se abre en una pestaña nueva)"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11.4 11.4 0 0 1-4.4-3.9c-.3-.4-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+  </footer>
+
+  <script>
+  (() => {
+    const d = document;
+    d.documentElement.classList.add('js');
+    d.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
+
+    const toggle = d.querySelector('.menu-toggle');
+    const menu = d.getElementById('menu');
+    if (toggle && menu) {
+      const setOpen = open => {
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.querySelector('.sr-only').textContent = open ? 'Cerrar menú' : 'Abrir menú';
+        menu.classList.toggle('is-open', open);
+      };
+      toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+      menu.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+      d.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setOpen(false); toggle.focus(); }
+      });
+    }
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const items = d.querySelectorAll('.reveal');
+    if (!reduce && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); } });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      items.forEach(el => { el.classList.add('reveal-ready'); io.observe(el); });
+    }
+
+    const wa = d.getElementById('waFloat');
+    const hero = d.querySelector('[data-hero]');
+    if (wa && hero && 'IntersectionObserver' in window) {
+      wa.classList.add('is-hidden');
+      new IntersectionObserver(([en]) => wa.classList.toggle('is-hidden', en.isIntersecting)).observe(hero);
+    }
+
+    d.addEventListener('click', e => {
+      const el = e.target.closest('[data-evento]');
+      if (!el) return;
+      // Punto de conexión para analítica: no hay ninguna configurada todavía.
+      d.dispatchEvent(new CustomEvent('mt:conversion', { detail: { evento: el.dataset.evento, href: el.href } }));
+    });
+  })();
+  </script>
 </body>
 </html>
