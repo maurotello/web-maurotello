@@ -8,6 +8,7 @@
   <meta name="description" content="Reviso cómo ven tu sitio Google, Google Maps y los asistentes de IA. Empezá gratis con RADAR y hablá directo conmigo. Más de 20 años en la web.">
   <link rel="canonical" href="https://maurotello.com.ar/">
   <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/img/logo-mt.png">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
   <meta property="og:site_name" content="Mauro Tello">
@@ -15,6 +16,7 @@
   <meta property="og:title" content="Mauro Tello | ¿Tu negocio aparece cuando tus clientes te buscan?">
   <meta property="og:description" content="Reviso cómo ven tu sitio Google, Google Maps y los asistentes de IA. Empezá gratis con RADAR y hablá directo conmigo. Más de 20 años en la web.">
   <meta property="og:image" content="https://maurotello.com.ar/img/og-maurotello.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Mauro Tello: Te digo qué le falla a tu web antes de que te cueste clientes.">
@@ -32,19 +34,34 @@
       "@id": "https://maurotello.com.ar/#website",
       "url": "https://maurotello.com.ar/",
       "name": "Mauro Tello",
+      "alternateName": "maurotello.com.ar",
       "inLanguage": "es-AR",
       "publisher": {
-        "@id": "https://maurotello.com.ar/#mauro"
+        "@id": "https://maurotello.com.ar/#servicio"
       }
     },
     {
       "@type": "Person",
       "@id": "https://maurotello.com.ar/#mauro",
       "name": "Mauro Tello",
+      "givenName": "Mauro",
+      "familyName": "Tello",
       "url": "https://maurotello.com.ar/",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://maurotello.com.ar/img/mt-1.webp",
+        "width": 800,
+        "height": 1200
+      },
       "jobTitle": "Consultor en visibilidad digital y desarrollador web",
-      "image": "https://maurotello.com.ar/img/mt-1.webp",
       "telephone": "+54 2920 538998",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Carmen de Patagones",
+        "addressRegion": "Buenos Aires",
+        "addressCountry": "AR"
+      },
+      "knowsLanguage": "es",
       "worksFor": {
         "@id": "https://maurotello.com.ar/#servicio"
       },
@@ -60,6 +77,7 @@
         "SEO técnico",
         "SEO local",
         "Google Perfil de Empresa",
+        "Optimización para asistentes de IA",
         "Desarrollo web",
         "WordPress",
         "Laravel"
@@ -69,12 +87,35 @@
       "@type": "ProfessionalService",
       "@id": "https://maurotello.com.ar/#servicio",
       "name": "Mauro Tello",
+      "alternateName": "Mauro Tello | Impulso Digital",
       "url": "https://maurotello.com.ar/",
-      "description": "Revisión y mejora de la visibilidad de sitios web en Google, Google Maps y asistentes de IA, y desarrollo web.",
+      "description": "Revisión y mejora de la visibilidad de sitios web en Google, Google Maps y asistentes de IA, y desarrollo y mejoras web.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://maurotello.com.ar/img/logo-mt.png",
+        "width": 512,
+        "height": 512
+      },
       "image": "https://maurotello.com.ar/img/og-maurotello.jpg",
       "telephone": "+54 2920 538998",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Carmen de Patagones",
+        "addressRegion": "Buenos Aires",
+        "addressCountry": "AR"
+      },
+      "hasMap": "https://maps.google.com/?cid=7786915280371804204",
       "founder": {
         "@id": "https://maurotello.com.ar/#mauro"
+      },
+      "knowsLanguage": "es",
+      "foundingDate": "2003",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+54 2920 538998",
+        "contactType": "customer service",
+        "availableLanguage": "es",
+        "areaServed": "AR"
       },
       "areaServed": [
         {
@@ -90,18 +131,64 @@
           "name": "Argentina"
         }
       ],
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@id": "https://maurotello.com.ar/revision-profesional/#servicio"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@id": "https://maurotello.com.ar/desarrollo-y-mejoras-web/#servicio"
+          }
+        },
+        {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "ARS",
+          "itemOffered": {
+            "@id": "https://maurotello.com.ar/#radar"
+          }
+        }
+      ],
       "sameAs": [
         "https://www.instagram.com/mauro.tello.dev/",
         "https://www.facebook.com/mauro.tello.consultor.web",
         "https://www.tiktok.com/@mauro.tello.dev",
         "https://www.linkedin.com/in/maurotello",
-        "https://x.com/maurotellodev"
+        "https://x.com/maurotellodev",
+        "https://maps.google.com/?cid=7786915280371804204"
       ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://maurotello.com.ar/#radar",
+      "name": "RADAR",
+      "url": "https://radar.maurotello.com.ar/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "es",
+      "description": "Chequeo técnico gratuito de la página principal de un sitio web: qué ve Google, cómo se comparte en redes y si está preparada para celular.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "ARS"
+      },
+      "author": {
+        "@id": "https://maurotello.com.ar/#mauro"
+      },
+      "publisher": {
+        "@id": "https://maurotello.com.ar/#servicio"
+      }
     },
     {
       "@type": "Service",
       "@id": "https://maurotello.com.ar/revision-profesional/#servicio",
       "name": "Revisión profesional de visibilidad web",
+      "description": "Revisión de cómo aparece un sitio en Google, Google Maps y asistentes de IA, con prioridades de mejora.",
+      "serviceType": "Auditoría de visibilidad web",
       "url": "https://maurotello.com.ar/revision-profesional/",
       "provider": {
         "@id": "https://maurotello.com.ar/#servicio"
@@ -115,31 +202,55 @@
       "@type": "Service",
       "@id": "https://maurotello.com.ar/desarrollo-y-mejoras-web/#servicio",
       "name": "Desarrollo y mejoras de páginas web",
+      "serviceType": "Mejoras web, diseño web, tiendas online y sistemas a medida",
       "url": "https://maurotello.com.ar/desarrollo-y-mejoras-web/",
       "provider": {
         "@id": "https://maurotello.com.ar/#servicio"
       },
-      "areaServed": {
-        "@type": "Country",
-        "name": "Argentina"
-      }
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Viedma"
+        },
+        {
+          "@type": "City",
+          "name": "Carmen de Patagones"
+        },
+        {
+          "@type": "City",
+          "name": "Las Grutas"
+        },
+        {
+          "@type": "City",
+          "name": "General Conesa"
+        },
+        {
+          "@type": "City",
+          "name": "Bahía Blanca"
+        },
+        {
+          "@type": "Country",
+          "name": "Argentina"
+        }
+      ]
     },
     {
-      "@type": "SoftwareApplication",
-      "@id": "https://maurotello.com.ar/#radar",
-      "name": "RADAR",
-      "url": "https://radar.maurotello.com.ar/",
-      "applicationCategory": "BusinessApplication",
-      "operatingSystem": "Web",
-      "description": "Chequeo técnico gratuito de la página principal de un sitio web.",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "ARS"
+      "@type": "WebPage",
+      "@id": "https://maurotello.com.ar/#webpage",
+      "url": "https://maurotello.com.ar/",
+      "name": "Auditoría y visibilidad web en Viedma y Patagones",
+      "isPartOf": {
+        "@id": "https://maurotello.com.ar/#website"
       },
-      "author": {
-        "@id": "https://maurotello.com.ar/#mauro"
-      }
+      "inLanguage": "es-AR",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://maurotello.com.ar/img/og-maurotello.jpg"
+      },
+      "about": {
+        "@id": "https://maurotello.com.ar/#servicio"
+      },
+      "dateModified": "2026-12-19"
     }
   ]
 }
@@ -179,9 +290,9 @@
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="wrap relative grid gap-10 lg:grid-cols-12 lg:items-center py-12 md:py-20 lg:py-24">
         <div class="lg:col-span-7 order-2 lg:order-1">
-          <p class="eyebrow">Visibilidad digital · Viedma, Patagones y todo el país</p>
+          <p class="eyebrow">Auditoría web y de IA · Río Negro, Buenos Aires y Neuquén</p>
           <h1 id="hero-title" class="h1 mt-5">¿Tu negocio aparece cuando tus clientes te buscan?</h1>
-          <p class="lead mt-6 max-w-2xl text-mist">Reviso cómo ven tu sitio Google, Google Maps y los asistentes de IA. Te explico qué está fallando, sin tecnicismos, y qué conviene resolver primero.</p>
+          <p class="lead mt-6 max-w-2xl text-mist">Audito cómo ven tu sitio Google, Google Maps y los asistentes de IA, y desarrollo tiendas online, sistemas a medida y soluciones para cooperativas en Río Negro y la Patagonia. Te explico qué está fallando, sin tecnicismos, y qué conviene resolver primero.</p>
           <div class="mt-9 flex flex-col sm:flex-row sm:items-start gap-4">
             <div>
               <a href="https://radar.maurotello.com.ar/" class="btn btn-primary w-full sm:w-auto" data-evento="radar">Analizar mi sitio con RADAR <svg class="btn-arrow w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -189,6 +300,7 @@
             </div>
             <a href="https://wa.me/5492920538998?text=Hola%20Mauro%2C%20quiero%20una%20revisi%C3%B3n%20de%20mi%20sitio%20web." target="_blank" rel="noopener" class="btn btn-outline-dark" data-evento="whatsapp">Pedir una revisión profesional<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
           </div>
+          <p class="mt-6 text-sm text-mist">Actualizado: <time datetime="2026-12">diciembre 2026</time></p>
         </div>
         <div class="lg:col-span-5 order-1 lg:order-2">
           <div class="hero-photo">
@@ -201,9 +313,9 @@
     <section class="bg-paper text-ink-800 border-b border-ink-900/10" aria-label="Por qué trabajar conmigo">
       <ul class="wrap grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8 py-10 md:py-12">
         <li class="trust"><strong>+20 años</strong><span>haciendo webs y sistemas, desde 2003</span></li>
-        <li class="trust"><strong>Trato directo</strong><span>hablás conmigo, no con un call center</span></li>
-        <li class="trust"><strong>Viedma y Patagones</strong><span>y a distancia en todo el país</span></li>
-        <li class="trust"><strong>Sin promesas vacías</strong><span>diagnóstico con evidencia</span></li>
+        <li class="trust"><strong>+100 sitios</strong><span>y proyectos desarrollados o mantenidos</span></li>
+        <li class="trust"><strong>3 provincias</strong><span>Río Negro, Buenos Aires y Neuquén, desde Viedma y Patagones</span></li>
+        <li class="trust"><strong>Trato directo</strong><span>hablás conmigo, a distancia en todo el país</span></li>
       </ul>
     </section>
 
@@ -412,7 +524,7 @@
         <div class="lg:col-span-7">
           <p class="eyebrow eyebrow-light">Sobre mí</p>
           <h2 id="sobre-title" class="h2 mt-4 reveal">Soy Mauro Tello</h2>
-          <p class="lead mt-6 text-slate2 reveal">Hago páginas web y sistemas desde 2003, desde Carmen de Patagones. Pasé por el HTML hecho a mano, WordPress y los sistemas a medida, y hoy uso inteligencia artificial en mi trabajo diario, siempre con revisión humana.</p>
+          <p class="lead mt-6 text-slate2 reveal">Hago páginas web y sistemas desde 2003, desde Carmen de Patagones: en más de 20 años desarrollé o mantuve más de 100 sitios y proyectos. Pasé por el HTML hecho a mano, WordPress y los sistemas a medida, y hoy uso inteligencia artificial en mi trabajo diario, siempre con revisión humana.</p>
           <p class="mt-5 text-slate2 reveal">Esa experiencia es la que pongo al revisar tu sitio: sé dónde suelen estar los problemas y cómo explicarlos para que puedas decidir.</p>
           <ol id="trayectoria" class="timeline mt-10 reveal" aria-label="Trayectoria">
             <li><span class="font-display font-bold text-forest">2003</span><span>Primeras webs, hechas a mano</span></li>
@@ -468,7 +580,7 @@
             </ol>
           </div>
         </div>
-        <p class="mt-10 text-mist">Carmen de Patagones y Viedma, con atención a distancia en todo el país.</p>
+        <p class="mt-10 text-mist">Carmen de Patagones y Viedma, con atención a distancia en todo el país. <a class="link-dark" href="https://maps.google.com/?cid=7786915280371804204" target="_blank" rel="noopener" data-evento="maps">Ver en Google Maps<span class="sr-only"> (se abre en una pestaña nueva)</span></a></p>
       </div>
     </section>
   </main>
@@ -497,6 +609,7 @@
         <ul class="mt-4 space-y-2">
           <li><a class="footer-link" href="https://wa.me/5492920538998?text=Hola%20Mauro%2C%20vi%20tu%20web%20y%20quer%C3%ADa%20hacerte%20una%20consulta." target="_blank" rel="noopener" data-evento="whatsapp">WhatsApp +54 2920 538998<span class="sr-only"> (se abre en una pestaña nueva)</span></a></li>
           <li><a class="footer-link" href="tel:+542920538998" data-evento="llamar">Llamar</a></li>
+          <li><a class="footer-link" href="https://maps.google.com/?cid=7786915280371804204" target="_blank" rel="noopener" data-evento="maps">Ver en Google Maps<span class="sr-only"> (se abre en una pestaña nueva)</span></a></li>
         </ul>
         <ul class="flex flex-wrap gap-3 mt-5" aria-label="Redes sociales">
           <li><a href="https://www.instagram.com/mauro.tello.dev/" target="_blank" rel="noopener noreferrer me" class="social-link" aria-label="Mauro Tello en Instagram (se abre en una pestaña nueva)" title="Instagram"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a></li>
