@@ -15,6 +15,7 @@ Datos de contacto y alcance:
 - [Revisión profesional](https://maurotello.com.ar/revision-profesional/): cómo empieza una revisión, qué puede revisar (Google, Google Maps, contenido, asistentes de IA, experiencia en celular) y preguntas frecuentes.
 - [Desarrollo y mejoras web](https://maurotello.com.ar/desarrollo-y-mejoras-web/): mejoras y rediseño de sitios, webs a medida, tiendas online y zonas de atención.
 - [MT Apps](https://maurotello.com.ar/apps/): herramientas propias.
+- [Política de privacidad](https://maurotello.com.ar/privacidad/): qué datos junta el sitio y cómo pedir que se borren.
 
 ## RADAR
 
