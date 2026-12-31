@@ -3,7 +3,7 @@
   "private": true,
   "description": "Sitio estático de maurotello.com.ar",
   "scripts": {
-    "build:css": "tailwindcss -i ./src/styles.css -o ./portfolio.css --minify",
+    "build:css": "tailwindcss -i ./src/styles.css -o ./portfolio.css --minify && node scripts/version-css.mjs",
     "lint:html": "html-validate index.html 404.html apps/index.html revision-profesional/index.html desarrollo-y-mejoras-web/index.html",
     "test": "npm run lint:html && node tests/check-site.mjs"
   },

@@ -1,11 +1,12 @@
 // Comprobaciones estáticas del sitio: node tests/check-site.mjs
 import { readFileSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 
 const pages = ['index.html', '404.html', 'apps/index.html', 'revision-profesional/index.html', 'desarrollo-y-mejoras-web/index.html'];
 const fail = [];
 const ok = (cond, msg) => { if (!cond) fail.push(msg); };
 
+const cssVersion = createHash('sha256').update(readFileSync('portfolio.css')).digest('hex').slice(0, 10);
 const sitemap = readFileSync('sitemap.xml', 'utf8');
 const ids = {};
 for (const p of pages) {
@@ -20,6 +21,8 @@ for (const p of pages) {
   ok(/<title>[^<]{10,70}<\/title>/.test(html), `${p}: title ausente o fuera de 10-70 caracteres`);
   const desc = html.match(/<meta name="description" content="([^"]*)"/);
   ok(desc && desc[1].length >= 50 && desc[1].length <= 165, `${p}: meta description ausente o fuera de 50-165 caracteres`);
+  ok(html.includes(`href="/portfolio.css?v=${cssVersion}"`), `${p}: la versión de portfolio.css no coincide, corré npm run build:css`);
+  ok(!/fonts\.(?:googleapis|gstatic)\.com/.test(html), `${p}: las fuentes se sirven desde /fonts, no desde Google`);
   ok(!/maurogtello/.test(html), `${p}: quedó la cuenta vieja de X`);
   ok(!/En desarrollo/.test(html), `${p}: RADAR no debe figurar como "En desarrollo"`);
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
@@ -33,7 +36,7 @@ for (const p of pages) {
     ok(/rel="[^"]*noopener/.test(m[0]), `${p}: target _blank sin noopener`);
   }
   for (const m of html.matchAll(/href="(\/[^"]*)"/g)) {
-    const [path, hash] = m[1].split('#');
+    const [path, hash] = m[1].split('?')[0].concat(m[1].includes('#') ? `#${m[1].split('#')[1]}` : '').split('#');
     let file = path === '/' || path === '' ? 'index.html' : path.replace(/^\//, '');
     if (file.endsWith('/')) file += 'index.html';
     ok(existsSync(file), `${p}: enlace interno roto ${m[1]}`);

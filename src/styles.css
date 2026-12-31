@@ -3,6 +3,9 @@
 @tailwind utilities;
 
 @layer base {
+  /* Fuentes propias (variables, caracteres latinos): sin pedirle nada a Google. */
+  @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 600; font-display: swap; src: url('/fonts/inter-v21-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Space Grotesk'; font-style: normal; font-weight: 600 700; font-display: swap; src: url('/fonts/space-grotesk-v22-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body { font-size: 1.0625rem; line-height: 1.6; }
@@ -42,6 +45,9 @@
   .menu.is-open { @apply flex flex-col absolute left-0 right-0 top-16 border-b border-white/10 bg-ink-900 px-5 py-4 gap-1; }
   @media (min-width: 1024px) { .menu, .menu.is-open { @apply static flex flex-row items-center gap-1 border-0 p-0 mr-2 bg-transparent; } }
   .nav-link { @apply block rounded-lg px-3 py-2.5 text-mist hover:text-snow transition; }
+  @media (min-width: 1024px) { .nav-link { white-space: nowrap; } }
+  @media (min-width: 1024px) and (max-width: 1199px) { .nav-link { font-size: 1rem; padding-left: .5rem; padding-right: .5rem; } }
+  .nav-link[aria-current] { @apply text-acid; }
 
   .hero-glow { position: absolute; inset: auto -20% -40% auto; width: 60vw; height: 60vw; max-width: 720px; max-height: 720px;
     background: radial-gradient(circle, rgba(0,255,136,.12), transparent 65%); pointer-events: none; }
