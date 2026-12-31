@@ -442,8 +442,10 @@
     d.addEventListener('click', e => {
       const el = e.target.closest('[data-evento]');
       if (!el) return;
-      // Punto de conexión para analítica: no hay ninguna configurada todavía.
-      d.dispatchEvent(new CustomEvent('mt:conversion', { detail: { evento: el.dataset.evento, href: el.href } }));
+      // Analytics: clic_whatsapp, clic_llamar, clic_maps o clic_radar, con la parte de la página donde estaba el enlace.
+      const zona = el.closest('section, header, footer');
+      const lugar = !zona ? 'flotante' : zona.matches('[data-hero]') ? 'inicio' : zona.id || zona.getAttribute('aria-labelledby') || zona.tagName.toLowerCase();
+      gtag('event', `clic_${el.dataset.evento}`, { lugar });
     });
   })();
   </script>
