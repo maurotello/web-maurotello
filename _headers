@@ -1,0 +1,18 @@
+# Cabeceras de Cloudflare Pages. Se aplican al publicar (y en las vistas previas).
+/*
+  Strict-Transport-Security: max-age=2592000
+  X-Frame-Options: SAMEORIGIN
+
+# La versión va en la dirección (?v=…): si el archivo cambia, cambia la dirección.
+/portfolio.css
+  Cache-Control: public, max-age=31536000, immutable
+
+# El nombre incluye la versión de la fuente.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/img/*
+  Cache-Control: public, max-age=604800
+
+/favicon.png
+  Cache-Control: public, max-age=604800
