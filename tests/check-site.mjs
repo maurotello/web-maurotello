@@ -2,7 +2,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
-const pages = ['index.html', '404.html', 'apps/index.html', 'revision-profesional/index.html', 'desarrollo-y-mejoras-web/index.html'];
+const pages = ['index.html', '404.html', 'apps/index.html', 'revision-profesional/index.html', 'desarrollo-y-mejoras-web/index.html', 'privacidad/index.html'];
 const fail = [];
 const ok = (cond, msg) => { if (!cond) fail.push(msg); };
 

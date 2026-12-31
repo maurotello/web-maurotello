@@ -4,7 +4,7 @@
   "description": "Sitio estático de maurotello.com.ar",
   "scripts": {
     "build:css": "tailwindcss -i ./src/styles.css -o ./portfolio.css --minify && node scripts/version-css.mjs",
-    "lint:html": "html-validate index.html 404.html apps/index.html revision-profesional/index.html desarrollo-y-mejoras-web/index.html",
+    "lint:html": "html-validate index.html 404.html apps/index.html revision-profesional/index.html desarrollo-y-mejoras-web/index.html privacidad/index.html",
     "test": "npm run lint:html && node tests/check-site.mjs"
   },
   "devDependencies": {

@@ -1,6 +1,6 @@
 // Compilar: npm run build:css  (Tailwind 3.4.17, ver package.json)
 module.exports = {
-  content: ['./index.html', './404.html', './apps/index.html', './revision-profesional/index.html', './desarrollo-y-mejoras-web/index.html'],
+  content: ['./index.html', './404.html', './apps/index.html', './revision-profesional/index.html', './desarrollo-y-mejoras-web/index.html', './privacidad/index.html'],
   theme: {
     extend: {
       colors: {
